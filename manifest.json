@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "生图完成提醒（Dola·豆包·ChatGPT）",
+  "version": "2.3.0",
+  "description": "Dola / 豆包 / ChatGPT / Qwen 生成完成、失败或停止时弹出系统通知，网页切到后台也不会错过。",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://*.dola.com/*",
+    "*://*.doubao.com/*",
+    "*://*.chatgpt.com/*",
+    "*://*.qwen.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.dola.com/*",
+        "*://*.doubao.com/*",
+        "*://*.chatgpt.com/*",
+        "*://*.qwen.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dola 生图完成提醒",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

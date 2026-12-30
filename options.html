@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>完成提醒 · 设置</title>
+  <link rel="stylesheet" href="ui.css" />
+  <style>
+    body {
+      background: var(--bg-soft);
+      padding: 40px 20px 60px;
+      min-height: 100vh;
+    }
+
+    .page { max-width: 620px; margin: 0 auto; }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #6d7bff 0%, #9a6bff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      box-shadow: 0 4px 14px rgba(91, 108, 255, 0.3);
+    }
+
+    h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.2px; }
+    .hero p { font-size: 12.5px; color: var(--text-dim); margin-top: 3px; }
+
+    .sites { display: flex; gap: 6px; margin-top: 8px; }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-head h2 { font-size: 13px; font-weight: 600; }
+    .card-head p {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+    }
+
+    .num-row + .num-row { border-top: 1px solid var(--line); }
+    .num-row .label { min-width: 0; }
+    .num-row strong { font-size: 13px; font-weight: 500; display: block; }
+    .num-row small {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      display: block;
+      margin-top: 2px;
+    }
+
+    input[type="number"] {
+      width: 96px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: right;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg-soft);
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .saved {
+      font-size: 12px;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .saved.show { opacity: 1; }
+
+    .note {
+      font-size: 11.5px;
+      color: #9aa0ae;
+      line-height: 1.7;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .note code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      background: #eef0f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #4752c4;
+    }
+
+    .note b { color: #6b7280; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="logo">🎨</div>
+      <div>
+        <h1>完成提醒</h1>
+        <p>生成完成、失败或停止时弹出系统通知</p>
+        <div class="sites">
+          <span class="tag">Dola</span>
+          <span class="tag">豆包</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Qwen</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>提醒方式</h2>
+        <p>通知会出现在系统右下角，点击通知可直接切回对应标签页</p>
+      </div>
+
+      <label class="row">
+        <span class="label">
+          <strong>启用提醒</strong>
+          <small>关闭后所有通知与标题闪烁都不再生效</small>
+        </span>
+        <input type="checkbox" id="enabled" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="label">
+          <strong>提示音</strong>
+          <small>使用系统通知音，音量由 Windows 通知音量决定</small>
+        </span>
+        <input type="checkbox" id="sound" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="label">
+          <strong>标签标题常驻标记</strong>
+          <small>提醒后标题前会加上「✅ 已完成 · 」这类醒目前缀并一直保持，切回页面自动恢复</small>
+        </span>
+        <input type="checkbox" id="flashTitle" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="label">
+          <strong>仅网页在后台时提醒</strong>
+          <small>页面可见且有焦点时不打扰；关掉则前台也会弹通知和闪标题</small>
+        </span>
+        <input type="checkbox" id="onlyWhenHidden" class="switch" />
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>提醒范围</h2>
+        <p>默认只要一轮回复停下来就会通知，生图和普通聊天都算</p>
+      </div>
+
+      <label class="row">
+        <span class="label">
+          <strong>纯文字回复结束也通知</strong>
+          <small>关闭后只在「生成了图片」或「出错」时通知，普通聊天结束不打扰</small>
+        </span>
+        <input type="checkbox" id="notifyTextDone" class="switch" />
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>高级</h2>
+        <p>出现「提醒太早 / 太频繁」时才需要调整</p>
+      </div>
+
+      <div class="num-row">
+        <span class="label">
+          <strong>停止确认延时（毫秒）</strong>
+          <small>忙碌状态消失后再等这么久才判定为停止，避免刚出第一张图就提醒</small>
+        </span>
+        <input type="number" id="settleMs" min="300" max="15000" step="100" />
+      </div>
+
+      <div class="num-row">
+        <span class="label">
+          <strong>结束确认延迟（毫秒）</strong>
+          <small>判定「已结束」后再等这么久才真正发通知。Dola 文字流结束后图片才开始渲染，这段空档靠它避免先报「已结束」再报「完成」</small>
+        </span>
+        <input type="number" id="stopConfirmMs" min="0" max="20000" step="500" />
+      </div>
+
+      <div class="num-row">
+        <span class="label">
+          <strong>图片静默判定（毫秒）</strong>
+          <small>没有忙碌信号时，最后一张图出现后静默这么久才提醒</small>
+        </span>
+        <input type="number" id="imgSettleMs" min="500" max="20000" step="100" />
+      </div>
+
+      <div class="num-row">
+        <span class="label">
+          <strong>最短提醒间隔（毫秒）</strong>
+          <small>两次提醒之间至少间隔这么久，避免连续生成时反复弹窗</small>
+        </span>
+        <input type="number" id="cooldownMs" min="1000" max="60000" step="500" />
+      </div>
+
+      <div class="num-row">
+        <span class="label">
+          <strong>生成图最小边长（像素）</strong>
+          <small>用于排除缩略图、头像和图标</small>
+        </span>
+        <input type="number" id="minNaturalSize" min="200" max="4000" step="50" />
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn ghost" id="reset">恢复默认</button>
+      <span class="saved" id="saved">已保存</span>
+    </div>
+
+    <p class="note">
+      <b>识别原理：</b>统一按「忙碌 → 停止」判断。忙碌信号包括
+      <code>data-streaming="true"</code>（Dola / 豆包流式输出）、
+      <code>data-testid="stop-button"</code>（ChatGPT 停止按钮）、
+      以及图片网格 <code>data-finished</code> 未变 true（Dola / 豆包图片生成中）。
+      忙碌信号全部消失且页面静默，就判定为停止，再根据本轮有没有新图片、
+      有没有错误提示（如「出了点问题，请稍后重试」）分成「完成 / 失败 / 已结束」三类通知。
+      <br /><br />
+      插件只读 DOM，不修改页面、不发送任何生成请求、不上传数据。
+      错误词只在 assistant 消息内匹配，你的提示词不会误触发。
+    </p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

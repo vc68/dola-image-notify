@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dola 生图完成提醒</title>
+  <link rel="stylesheet" href="ui.css" />
+  <style>
+    body { width: 316px; }
+
+    .wrap { padding: 16px 0 0; }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 16px 14px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #6d7bff 0%, #9a6bff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(91, 108, 255, 0.28);
+    }
+
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .status {
+      margin: 0 16px 13px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-soft);
+      color: var(--text-dim);
+    }
+
+    .status.ok { background: #ecfdf3; color: #15803d; }
+    .status.warn { background: #fff7ed; color: #b45309; }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .list {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      padding: 13px 16px 15px;
+    }
+
+    .actions .btn { flex: 1; }
+
+    .hint {
+      font-size: 11px;
+      color: #9aa0ae;
+      text-align: center;
+      padding: 0 16px 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">🎨</div>
+      <div>
+        <h1>生图完成提醒</h1>
+        <p class="sub">Dola · 豆包 · ChatGPT · Qwen 完成即通知</p>
+      </div>
+    </header>
+
+    <div class="status" id="status">
+      <span class="dot"></span>
+      <span id="statusText">正在检测当前页面…</span>
+    </div>
+
+    <div class="list">
+      <label class="row">
+        <span class="label">
+          <strong>启用提醒</strong>
+          <small>总开关</small>
+        </span>
+        <input type="checkbox" id="enabled" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="label">
+          <strong>提示音</strong>
+          <small>跟随系统通知音量</small>
+        </span>
+        <input type="checkbox" id="sound" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="label">
+          <strong>标签标题标记</strong>
+          <small>标题前加「✅ 已完成」并常驻</small>
+        </span>
+        <input type="checkbox" id="flashTitle" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="label">
+          <strong>仅后台时提醒</strong>
+          <small>页面在前台时不打扰</small>
+        </span>
+        <input type="checkbox" id="onlyWhenHidden" class="switch" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="test">测试通知</button>
+      <button class="btn primary" id="options">更多设置</button>
+    </div>
+
+    <p class="hint">设置会自动保存</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
